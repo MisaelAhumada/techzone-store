@@ -47,14 +47,27 @@ const validarFormulario = () =>{
 };
 
 const verImagen = (e) => {
+
     const archivo = e.target.files[0];
-    if (archivo){
+
+    if (!archivo) return;
+
+    if (archivo.size > 2 * 1024 * 1024) {
+
+        alert(
+            'La imagen supera el tamaño permitido de 2MB'
+        );
+
+        return;
+    }
 
     setImagen(archivo);
-    setVisualizacion(URL.createObjectURL(archivo));
-   
-    }
+
+    setVisualizacion(
+        URL.createObjectURL(archivo)
+    );
 };
+
 
 const guardarProducto = (e)=> {
 
