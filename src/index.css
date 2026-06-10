@@ -102,6 +102,8 @@ button:hover{
   text-align:center;
   box-shadow:0 4px 15px rgba(0,0,0,0.4);
   transition:0.3s;
+  max-width:450px;
+  margin:auto;
 }
 
 .card:hover{
@@ -114,12 +116,14 @@ button:hover{
   text-transform: capitalize;
 }
 
-.card img {
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-  border-radius: 10px;
-  margin-bottom: 15px;
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:contain;
+    display:block;
+    margin:auto;
+    background:#f1f5f9;
+    border-radius:10px;
 }
 
 .card button{

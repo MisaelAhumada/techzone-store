@@ -1,15 +1,22 @@
 import React, {useState} from 'react';
 
+// Estados del formulario
 function ProductForm (){
 const [nombre, setNombre] = useState('');
 const [precio, setPrecio] = useState('');
 const [categoria, setCategoria] = useState('');
 const [descripcion, setDescripcion] = useState('');
 const [stock, setStock] = useState('');
+
+// Estados relacionados con la imagen
 const [imagen, setImagen] = useState(null);
 const [visualizacion, setVisualizacion] = useState('');
+
+// Estados para validaciones y listado de productos
 const [errores, setErrores] = useState({});
 const [productos, setProductos] = useState([]);
+
+// Valida que todos los campos obligatorios hayan sido completados correctamente
 
 const validarFormulario = () =>{
 
@@ -46,6 +53,7 @@ const validarFormulario = () =>{
 
 };
 
+// Carga la imagen seleccionada, genera una vista previa y valida que no supere los 2 MB
 const verImagen = (e) => {
 
     const archivo = e.target.files[0];
@@ -68,6 +76,7 @@ const verImagen = (e) => {
     );
 };
 
+// Guarda un nuevo producto en el listado después de validar el formulario
 
 const guardarProducto = (e)=> {
 
@@ -97,6 +106,8 @@ if (validarFormulario ()){
 
 };
 
+// Elimina un producto del listado previa confirmación del usuario
+
 const eliminarProducto = (index) => {
 
     const confirmar = window.confirm(
@@ -117,9 +128,10 @@ const eliminarProducto = (index) => {
 
 return (
 <div className='contenedor'>
-
+{/* Título principal de la tienda */}
 <h1>TechZone-Store</h1>
 <p className="subtitulo">Encuentra los mejores productos tecnológicos</p>
+{/* Formulario para registrar nuevos productos */}
 <form onSubmit={guardarProducto}>
     <label>Nombre del producto</label>
     <input type='text' 
@@ -128,12 +140,11 @@ return (
     </input>
     {errores.nombre && <p className='error'>{errores.nombre}</p>}
 
+    {/* Campo de descripción utilizando textarea para permitir textos más extensos */}
     <label>Descripción</label>
 
     <textarea
-    value={descripcion}
-    onChange={(e)=> setDescripcion(e.target.value)}
-    ></textarea>
+    value={descripcion} onChange={(e)=> setDescripcion(e.target.value)}></textarea>
 
     {errores.descripcion &&
     <p className='error'>
@@ -146,6 +157,7 @@ return (
     onChange={(e)=> setPrecio(e.target.value)}>
     </input>
 
+    {/* Lista desplegable para seleccionar la categoría del producto */}
 
     <label>Categoría</label>
     <select value={categoria}
@@ -167,7 +179,7 @@ return (
     <input type="number"  value={stock}  onChange={(e)=> setStock(e.target.value)}/>
     {errores.stock && <p className='error'> {errores.stock} </p>}
 
-{/* Agregar label de imagen */}
+{/* Selección de imagen del producto */}
 
 <label>Imagen de los productos</label>
 <input type="file"
@@ -175,6 +187,8 @@ accept='image/*'
 onChange={verImagen}></input>
 
 {errores.imagen && <p className='error'>{errores.imagen}</p>}
+
+{/* Vista previa de la imagen seleccionada */}
 
 {visualizacion && (
     <div>
@@ -185,19 +199,29 @@ onChange={verImagen}></input>
 <button type="submit">Guardar Producto</button>
 </form>
 
-<hr />
+
+<hr />{/* Separador visual entre formulario y listado de productos */}
+
 <h2>Productos registrados: {productos.length}</h2>
+
+{/* Contenedor que muestra todos los productos registrados en formato de tarjetas */}
 <div className='lista-productos'>
+
+    {/* Recorre el arreglo de productos y genera una tarjeta para cada producto */}
     {productos.map((productos, index)=>(
         <div className="card" key={index}>
-            <img src={productos.visualizacion} 
-            alt={productos.nombre}>
-            </img>
+
+        {/* Imagen del producto */}
+        <img src={productos.visualizacion} 
+        alt={productos.nombre}>
+        </img>
         <h3>{productos.nombre}</h3>
         <p>{productos.descripcion}</p>
-        <p>Precio: ${productos.precio}</p>
+        <p>Precio: ${Number(productos.precio).toLocaleString('es-CL')}</p>
         <p>Categoria: {productos.categoria}</p>
         <p>Stock: {productos.stock} unidades</p>
+
+        {/* Permite eliminar un producto del listado */}
         <button onClick={() => eliminarProducto(index)}> Eliminar</button>
         </div>
     ))}
