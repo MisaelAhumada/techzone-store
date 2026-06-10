@@ -119,6 +119,7 @@ return (
 <div className='contenedor'>
 
 <h1>TechZone-Store</h1>
+<p className="subtitulo">Encuentra los mejores productos tecnológicos</p>
 <form onSubmit={guardarProducto}>
     <label>Nombre del producto</label>
     <input type='text' 
@@ -195,7 +196,7 @@ onChange={verImagen}></input>
         <h3>{productos.nombre}</h3>
         <p>{productos.descripcion}</p>
         <p>Precio: ${productos.precio}</p>
-        <p>Categoria:{productos.categoria}</p>
+        <p>Categoria: {productos.categoria}</p>
         <p>Stock: {productos.stock} unidades</p>
         <button onClick={() => eliminarProducto(index)}> Eliminar</button>
         </div>
