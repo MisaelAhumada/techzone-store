@@ -130,7 +130,7 @@ return (
 <div className='contenedor'>
 {/* Título principal de la tienda */}
 <h1>TechZone-Store</h1>
-<p className="subtitulo">Encuentra los mejores productos tecnológicos</p>
+<p className="subtitulo">Los mejores productos tecnológicos</p>
 {/* Formulario para registrar nuevos productos */}
 <form onSubmit={guardarProducto}>
     <label>Nombre del producto</label>
