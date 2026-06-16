@@ -157,6 +157,7 @@ return (
     onChange={(e)=> setPrecio(e.target.value)}>
     </input>
 
+    {errores.precio && (<p className='error'>{errores.precio}</p>)}
     {/* Lista desplegable para seleccionar la categoría del producto */}
 
     <label>Categoría</label>
